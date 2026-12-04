@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { EnvironmentController } from '../controllers/environment.controller';
+import { authenticate, authorize } from '../middlewares/auth.middleware';
 
 const router = Router();
-
-router.get('/', EnvironmentController.getEnvironments);
-router.post('/', EnvironmentController.createEnvironment);
-router.patch('/:id', EnvironmentController.updateEnvironment);
-
+router.use(authenticate);
+router.get('/', authorize('INSTRUCTOR', 'GUARDA', 'ADMIN'), EnvironmentController.getEnvironments);
+router.post('/', authorize('ADMIN'), EnvironmentController.createEnvironment);
+router.patch('/:id', authorize('ADMIN'), EnvironmentController.updateEnvironment);
 export default router;

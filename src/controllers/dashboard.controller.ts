@@ -1,12 +1,8 @@
-import { Request, Response } from 'express';
+import { RequestHandler } from 'express';
+import { dashboardService } from '../services/management.service';
 
 export class DashboardController {
-  public static getSummary = (req: Request, res: Response): void => {
-    // TODO: responder 200 con los contadores:
-    // { usuarios, ambientesActivos, equiposOperativos, novedadesCriticasSinResolver }
-    res.status(501).json({
-      success: false,
-      message: 'El resumen del dashboard todavía no está implementado.'
-    });
+  static getSummary: RequestHandler = async (req, res) => {
+    res.status(200).json({success: true, data: await dashboardService.summary()});
   };
 }

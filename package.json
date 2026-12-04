@@ -9,7 +9,8 @@
     "start": "node dist/server.js",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "db:pull": "prisma db pull"
+    "db:pull": "prisma db pull",
+    "test:policy": "node --require tsx/cjs --test tests/policy.test.cjs"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

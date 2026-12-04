@@ -1,14 +1,16 @@
-# ControlLabs — sesiones 5 y 6 integradas
+# ControlLabs — sesión 6, API integral
 
-Se combinaron los dos ZIP originales, conservando las versiones de sesión 6 en los archivos comunes. Se reconstruyeron `src/db/prisma.ts`, `src/container.ts` y `src/types/express.d.ts`, y se conectaron las rutas y el manejador de errores en el `src/app.ts` original.
+Proyecto completo de Express + TypeScript + Prisma + PostgreSQL. Se conservaron las rutas originales de autenticación y préstamos y se implementaron las 15 operaciones de gestión que devolvían 501 o no estaban montadas. Total: 22 operaciones declaradas y conectadas.
 
 ## Ejecutar en Windows (PowerShell)
 
-1. Abrir esta carpeta en VS Code (la que contiene `package.json`).
-2. Copiar el `.env` local anterior, o ejecutar `Copy-Item .env.example .env` si no existe. Completar la conexión PostgreSQL y generar JWT_SECRET con `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`.
-3. Si la base está vacía, ejecutar `bd.sql` en pgAdmin. Si ya tiene las tablas, no repetir el script; ejecutar solamente el parche de contraseña si falta esa columna. Ambos ZIP carecen de `datos-prueba.sql`.
-4. Ejecutar `npm ci`, `npm run db:generate`, `npm run build` y `npm run dev` en comandos separados.
-5. Abrir http://localhost:5000/api/v1/health (ajustar el puerto si se cambió PORT).
-6. Para login y préstamos, seguir las instrucciones de cuentas de `README-SESION-6.md` y usar la colección de Postman. Se requieren usuarios con hash bcrypt y un ambiente existente para crear préstamos.
+1. Abrir esta carpeta en VS Code (la que contiene `package.json`). Copiar el `.env` anterior a la raíz. Si no existe: `Copy-Item .env.example .env` y completar `DATABASE_URL`, `PORT` y `JWT_SECRET` (mínimo 32 bytes).
+2. Si la base está vacía, ejecutar `bd.sql` en pgAdmin. Si ya tiene las tablas, no repetir el script. Ejecutar solamente el parche `prisma/patches/add_user_password_hash.sql` si falta esa columna. No hay migraciones adicionales para esta entrega.
+3. Ejecutar por separado: `npm ci`, `npm run db:generate`, `npm run build`, `npm run dev`.
+4. Abrir http://localhost:5000/api/v1/health (ajustar el puerto si cambió PORT).
+5. Preparar al menos una cuenta ADMIN activa con contraseña bcrypt; ver `README-SESION-6.md`. Las cuentas de guarda e instructor también deben existir para probar sus permisos.
+6. Importar `postman/ControlLabs-Sesion-6.postman_collection.json`. Configurar correos y contraseñas de prueba localmente. Ejecutar la carpeta Gestión integral y permisos en orden, en una base de pruebas: crea registros reales de ejemplo. Para el flujo de préstamos, usar un ambiente e instructor existentes (UUID reales). No compartir contraseñas ni tokens exportados.
 
-Los controladores secundarios de sesión 5 siguen siendo ejemplos que devuelven HTTP 501; no se implementaron nuevas funcionalidades ajenas a la sesión 6. No se incluye `.env` real ni `node_modules`. Se conservó el archivo de bloqueo de sesión 6. Se verificaron los imports locales estáticamente, no la ejecución contra PostgreSQL.
+Los permisos y los cuerpos JSON de las 22 operaciones se explican en `README-SESION-6.md`. El archivo `.env` real no se incluye. Tampoco se incluye `node_modules` ni `dist`.
+
+Para verificar las reglas sin base de datos, ejecutar `npm run test:policy` después de instalar dependencias. Son pruebas con módulos simulados; para comprobar el funcionamiento real usar Postman contra PostgreSQL.
